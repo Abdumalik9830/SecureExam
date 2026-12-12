@@ -9,6 +9,7 @@ from functools import wraps
 from datetime import datetime
 import os
 import time
+import hmac
 
 app = Flask(__name__)
 
@@ -142,11 +143,9 @@ def register():
             flash("Bu login allaqachon mavjud!", "error")
             return redirect(url_for("register"))
 
-        hashed_password = generate_password_hash(password)
-
         new_user = User(
             username=username,
-            password=hashed_password,
+            password=generate_password_hash(password),
             role="student"
         )
 
@@ -202,6 +201,68 @@ def login():
 
 
 # =========================
+# ONE-TIME ADMIN SETUP
+# =========================
+
+@app.route("/setup-admin", methods=["GET", "POST"])
+def setup_admin():
+
+    # Ushbu maxsus kalit Render Environment bo‘limida saqlanadi.
+    setup_token = os.environ.get("SETUP_TOKEN", "")
+
+    if not setup_token:
+        return "Admin yaratish sozlanmagan.", 403
+
+    # Birinchi admin yaratilgach, bu sahifa yopiladi.
+    existing_admin = User.query.filter_by(role="admin").first()
+
+    if existing_admin:
+        return "Admin hisobi allaqachon mavjud. Bu sahifa yopilgan.", 403
+
+    if request.method == "POST":
+
+        submitted_token = request.form.get("setup_token", "")
+
+        if not hmac.compare_digest(submitted_token, setup_token):
+            flash("Maxfiy kalit noto‘g‘ri!", "error")
+            return redirect(url_for("setup_admin"))
+
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        if len(username) < 3:
+            flash("Login kamida 3 ta belgidan iborat bo‘lsin!", "error")
+            return redirect(url_for("setup_admin"))
+
+        if len(password) < 12:
+            flash("Parol kamida 12 ta belgidan iborat bo‘lsin!", "error")
+            return redirect(url_for("setup_admin"))
+
+        user = User.query.filter_by(username=username).first()
+
+        if user:
+            # Mavjud student hisobini admin hisobiga o'tkazish.
+            user.password = generate_password_hash(password)
+            user.role = "admin"
+        else:
+            user = User(
+                username=username,
+                password=generate_password_hash(password),
+                role="admin"
+            )
+            db.session.add(user)
+
+        db.session.commit()
+
+        log_action(username, "Admin hisobi yaratildi yoki admin roliga o'tkazildi")
+
+        flash("Admin hisobi muvaffaqiyatli yaratildi!", "success")
+        return redirect(url_for("login"))
+
+    return render_template("setup_admin.html")
+
+
+# =========================
 # DASHBOARD
 # =========================
 
@@ -252,7 +313,9 @@ def add_question():
         option_b = request.form.get("option_b", "").strip()
         option_c = request.form.get("option_c", "").strip()
         option_d = request.form.get("option_d", "").strip()
-        correct_answer = request.form.get("correct_answer", "").strip().upper()
+        correct_answer = request.form.get(
+            "correct_answer", ""
+        ).strip().upper()
 
         if not all([
             question_text, option_a, option_b,

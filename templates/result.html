@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imtihon natijasi | SecureExam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .result-box {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 35px;
+            text-align: center;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        .result-score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 20px 0;
+        }
+        .result-info {
+            margin: 12px 0;
+            font-size: 18px;
+        }
+        .result-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="result-box">
+        <h1>Imtihon yakunlandi!</h1>
+        <p>SecureExam tizimida imtihon natijangiz:</p>
+
+        <div class="result-score">
+            {{ score }}%
+        </div>
+
+        <div class="result-info">
+            <strong>Jami savollar:</strong> {{ total_questions }}
+        </div>
+
+        <div class="result-info">
+            <strong>To‘g‘ri javoblar:</strong> {{ correct_answers }}
+        </div>
+
+        <div class="result-info">
+            <strong>Noto‘g‘ri javoblar:</strong>
+            {{ total_questions - correct_answers }}
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="result-button">
+            Bosh sahifaga qaytish
+        </a>
+    </div>
+
+</body>
+</html>

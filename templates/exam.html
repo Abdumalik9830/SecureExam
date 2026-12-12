@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onlayn imtihon | SecureExam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .exam-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+        .timer {
+            position: sticky;
+            top: 10px;
+            background: #101d3a;
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            z-index: 10;
+        }
+        .question-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        }
+        .question-card h3 {
+            margin-bottom: 20px;
+        }
+        .answer {
+            display: block;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+        .answer:hover {
+            background: #eff6ff;
+        }
+        .answer input {
+            width: auto;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🔐 SecureExam</div>
+    <nav><a href="/dashboard">Kabinet</a></nav>
+</header>
+
+<div class="exam-container">
+
+    <div class="timer">
+        Qolgan vaqt: <span id="timer">10:00</span>
+    </div>
+
+    <h1 style="margin-top:25px;">Onlayn imtihon</h1>
+    <p>Har bir savol uchun bitta javobni belgilang.</p>
+
+    <form method="POST" action="/submit_exam" id="examForm">
+
+        {% for q in questions %}
+        <div class="question-card">
+            <h3>{{ loop.index }}. {{ q.question }}</h3>
+
+            <label class="answer">
+                <input type="radio" name="{{ q.id }}" value="A">
+                A) {{ q.option_a }}
+            </label>
+
+            <label class="answer">
+                <input type="radio" name="{{ q.id }}" value="B">
+                B) {{ q.option_b }}
+            </label>
+
+            <label class="answer">
+                <input type="radio" name="{{ q.id }}" value="C">
+                C) {{ q.option_c }}
+            </label>
+
+            <label class="answer">
+                <input type="radio" name="{{ q.id }}" value="D">
+                D) {{ q.option_d }}
+            </label>
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn primary full">
+            Imtihonni yakunlash
+        </button>
+
+    </form>
+</div>
+
+<script>
+    let remaining = 600;
+    let submitted = false;
+
+    const timerElement = document.getElementById("timer");
+    const examForm = document.getElementById("examForm");
+
+    function updateTimer() {
+        let minutes = Math.floor(remaining / 60);
+        let seconds = remaining % 60;
+
+        timerElement.textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        if (remaining <= 0) {
+            if (!submitted) {
+                submitted = true;
+                alert("Imtihon vaqti tugadi!");
+                examForm.requestSubmit();
+            }
+            return;
+        }
+
+        remaining--;
+    }
+
+    examForm.addEventListener("submit", function(event) {
+        if (submitted) {
+            return;
+        }
+        submitted = true;
+    });
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savol qo‘shish | SecureExam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .question-form {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .question-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+        .question-form button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="question-form">
+        <h1>Yangi savol qo‘shish</h1>
+        <p>Imtihon savoli va javob variantlarini kiriting.</p>
+
+        <form method="POST">
+            <label>Savol matni</label>
+            <input type="text" name="question" required>
+
+            <label>A varianti</label>
+            <input type="text" name="option_a" required>
+
+            <label>B varianti</label>
+            <input type="text" name="option_b" required>
+
+            <label>C varianti</label>
+            <input type="text" name="option_c" required>
+
+            <label>D varianti</label>
+            <input type="text" name="option_d" required>
+
+            <label>To‘g‘ri javob</label>
+            <select name="correct_answer" required>
+                <option value="">Javobni tanlang</option>
+                <option value="A">A varianti</option>
+                <option value="B">B varianti</option>
+                <option value="C">C varianti</option>
+                <option value="D">D varianti</option>
+            </select>
+
+            <br><br>
+            <button type="submit">Savolni saqlash</button>
+        </form>
+
+        <a href="{{ url_for('admin') }}" class="back-link">
+            Administrator paneliga qaytish
+        </a>
+    </div>
+
+</body>
+</html>

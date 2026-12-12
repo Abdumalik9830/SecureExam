@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boshqaruv paneli | SecureExam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .dashboard-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+        .dashboard-button {
+            display: inline-block;
+            padding: 11px 20px;
+            margin: 8px 8px 8px 0;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+        }
+        .logout-button {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <div class="dashboard-card">
+            <h1>SecureExam boshqaruv paneli</h1>
+            <h3>Xush kelibsiz, {{ session.get('username') }}!</h3>
+            <p>Foydalanuvchi roli: <strong>{{ session.get('role') }}</strong></p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>Imtihon bo‘limi</h2>
+            <p>Onlayn imtihon topshirish va natijalarni kuzatish.</p>
+
+            {% if session.get('role') == 'student' %}
+                <a href="{{ url_for('exam') }}" class="dashboard-button">
+                    Imtihon topshirish
+                </a>
+            {% endif %}
+
+            <a href="{{ url_for('results') }}" class="dashboard-button">
+                Natijalarni ko‘rish
+            </a>
+        </div>
+
+        {% if session.get('role') == 'admin' %}
+        <div class="dashboard-card">
+            <h2>Administrator bo‘limi</h2>
+            <p>Imtihon savollari va foydalanuvchilarni boshqarish.</p>
+
+            <a href="{{ url_for('admin') }}" class="dashboard-button">
+                Admin paneli
+            </a>
+
+            <a href="{{ url_for('add_question') }}" class="dashboard-button">
+                Savol qo‘shish
+            </a>
+        </div>
+        {% endif %}
+
+        <div class="dashboard-card">
+            <a href="{{ url_for('logout') }}" class="dashboard-button logout-button">
+                Tizimdan chiqish
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

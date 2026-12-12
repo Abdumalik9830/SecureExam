@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator paneli | SecureExam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .admin-container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+        .admin-section {
+            background: white;
+            padding: 22px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+            overflow-x: auto;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .admin-table th, .admin-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        .admin-table th {
+            background: #2563eb;
+            color: white;
+        }
+        .admin-button {
+            display: inline-block;
+            padding: 11px 18px;
+            margin: 5px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+
+    <h1>SecureExam — Administrator paneli</h1>
+    <p>Tizim xavfsizligi va foydalanuvchilarni boshqarish.</p>
+
+    <div class="admin-section">
+        <h2>Boshqaruv</h2>
+        <a href="{{ url_for('add_question') }}" class="admin-button">
+            Yangi savol qo‘shish
+        </a>
+        <a href="{{ url_for('results') }}" class="admin-button">
+            Barcha natijalar
+        </a>
+        <a href="{{ url_for('dashboard') }}" class="admin-button">
+            Bosh sahifa
+        </a>
+    </div>
+
+    <div class="admin-section">
+        <h2>Foydalanuvchilar</h2>
+
+        {% if users %}
+        <table class="admin-table">
+            <tr>
+                <th>ID</th>
+                <th>Login</th>
+                <th>Rol</th>
+                <th>Ro‘yxatdan o‘tgan sana</th>
+            </tr>
+
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.role }}</td>
+                <td>{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>Foydalanuvchilar mavjud emas.</p>
+        {% endif %}
+    </div>
+
+    <div class="admin-section">
+        <h2>Imtihon natijalari</h2>
+
+        {% if results %}
+        <table class="admin-table">
+            <tr>
+                <th>Foydalanuvchi ID</th>
+                <th>Jami savollar</th>
+                <th>To‘g‘ri javoblar</th>
+                <th>Natija</th>
+                <th>Sana</th>
+            </tr>
+
+            {% for result in results %}
+            <tr>
+                <td>{{ result.user_id }}</td>
+                <td>{{ result.total_questions }}</td>
+                <td>{{ result.correct_answers }}</td>
+                <td>{{ result.score }}%</td>
+                <td>{{ result.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>Hozircha imtihon natijalari mavjud emas.</p>
+        {% endif %}
+    </div>
+
+    <div class="admin-section">
+        <h2>Xavfsizlik jurnali</h2>
+
+        {% if logs %}
+        <table class="admin-table">
+            <tr>
+                <th>Foydalanuvchi</th>
+                <th>Harakat</th>
+                <th>Sana</th>
+            </tr>
+
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.username }}</td>
+                <td>{{ log.action }}</td>
+                <td>{{ log.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>Xavfsizlik jurnali hozircha bo‘sh.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>

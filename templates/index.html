@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureExam - Onlayn imtihon tizimi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">🔐 SecureExam</div>
+    <nav>
+        <a href="/">Bosh sahifa</a>
+        <a href="/login">Kirish</a>
+        <a href="/register">Ro'yxatdan o'tish</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">🔒 XAVFSIZ ONLAYN TA'LIM</span>
+        <h1>Bilimingizni <span>sinovdan</span> o'tkazing!</h1>
+        <p>
+            SecureExam — foydalanuvchilarni autentifikatsiya qilish,
+            avtorizatsiya va xavfsiz onlayn imtihon topshirish tizimi.
+        </p>
+        <div class="hero-buttons">
+            <a href="/register" class="btn primary">Boshlash →</a>
+            <a href="/login" class="btn secondary">Tizimga kirish</a>
+        </div>
+    </div>
+    <div class="hero-icon">🛡️</div>
+</section>
+
+<section class="features">
+    <h2>Tizim imkoniyatlari</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div>🔐</div>
+            <h3>Autentifikatsiya</h3>
+            <p>Login va parol orqali xavfsiz tizimga kirish.</p>
+        </div>
+        <div class="feature-card">
+            <div>👥</div>
+            <h3>Avtorizatsiya</h3>
+            <p>Administrator va talabalar uchun alohida huquqlar.</p>
+        </div>
+        <div class="feature-card">
+            <div>🛡️</div>
+            <h3>Xavfsizlik</h3>
+            <p>Parollarni xeshlash va foydalanuvchi faoliyatini nazorat qilish.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 SecureExam | Xavfsiz onlayn imtihon tizimi
+</footer>
+
+</body>
+</html>
